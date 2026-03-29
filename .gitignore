@@ -1,0 +1,97 @@
+# ── dependencies ────────────────────────────────────────────────────────────────
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# ── next.js build output ────────────────────────────────────────────────────────
+/.next/
+/out/
+/build
+
+# ── testing ─────────────────────────────────────────────────────────────────────
+/coverage
+/test-results
+/playwright-report
+/blob-report
+playwright/.cache
+
+# ── logs ────────────────────────────────────────────────────────────────────────
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+pnpm-debug.log*
+*.log
+
+# ── environment & secrets ────────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+.env.local
+.env.development
+.env.development.local
+.env.test
+.env.test.local
+.env.production
+.env.production.local
+.env.staging
+
+# ── secrets / keys / certificates ───────────────────────────────────────────────
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.der
+*.csr
+*.jks
+*.keystore
+secrets/
+.secrets/
+
+# ── prisma / local databases ─────────────────────────────────────────────────────
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# ── typescript ───────────────────────────────────────────────────────────────────
+*.tsbuildinfo
+next-env.d.ts
+
+# ── caches ───────────────────────────────────────────────────────────────────────
+.eslintcache
+.cache/
+.turbo/
+.parcel-cache/
+*.swp
+*.swo
+
+# ── deployment platforms ─────────────────────────────────────────────────────────
+.vercel
+.netlify
+
+# ── editor & IDE ─────────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ── OS files ─────────────────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini

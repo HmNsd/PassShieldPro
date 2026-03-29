@@ -1,0 +1,95 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String              @id @default(cuid())
+  email             String              @unique
+  passwordHash      String
+  sessionVersion Int         @default(1)
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  credentials       Credential[]
+  security          UserSecurity?
+  events            VaultEvent[]
+  passwordResetCodes PasswordResetCode[]
+}
+
+model UserSecurity {
+  id                      String   @id @default(cuid())
+  userId                  String   @unique
+  masterKeySalt           String
+  masterKeyIterations     Int
+  masterPasswordVerifierSalt String
+  masterPasswordVerifierHash String
+  wrappedVaultKey         String
+  wrappedVaultKeyIv       String
+  recoveryKeySalt         String
+  recoveryKeyIterations   Int
+  recoveryWrappedVaultKey String
+  recoveryWrappedVaultKeyIv String
+  recoveryKeyHint         String?
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+  user                    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Credential {
+  id                String   @id @default(cuid())
+  userId            String
+  siteUrl           String
+  siteHost          String
+  displayName       String?
+  encryptedUsername String
+  usernameIv        String
+  encryptedPassword String
+  passwordIv        String
+  encryptedHint     String?
+  hintIv            String?
+  version           Int      @default(1)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  events            VaultEvent[]
+
+  @@index([userId, siteHost])
+  @@index([userId, updatedAt])
+}
+
+model VaultEvent {
+  id           String         @id @default(cuid())
+  userId       String
+  credentialId String?
+  type         VaultEventType
+  createdAt    DateTime       @default(now())
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  credential   Credential?    @relation(fields: [credentialId], references: [id], onDelete: SetNull)
+}
+
+model PasswordResetCode {
+  id         String   @id @default(cuid())
+  userId      String
+  codeHash   String
+  attempts   Int      @default(0)
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([expiresAt])
+}
+
+enum VaultEventType {
+  CREATED
+  UPDATED
+  DELETED
+  REVEALED
+  COPIED
+}
